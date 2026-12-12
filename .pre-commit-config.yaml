@@ -1,0 +1,17 @@
+# Install once with `pre-commit install`; run on demand with `pre-commit run --all-files`.
+# Java formatting is checked by Maven (`mvn spotless:check`, fixed by `mvn spotless:apply`).
+exclude: ^docs/.*\.odt$
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+      - id: check-yaml
+      - id: check-xml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]

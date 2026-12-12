@@ -1,0 +1,15 @@
+# Maven
+target/
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+
+# Local tool folders
+.claude/
+CLAUDE.md

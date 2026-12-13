@@ -6,8 +6,8 @@
     <param-value>Production</param-value>
   </context-param>
   <context-param>
-  <param-name>primefaces.FONT_AWESOME</param-name>
-<param-value>true</param-value>
+    <param-name>primefaces.THEME</param-name>
+    <param-value>nova-light</param-value>
   </context-param>
   <welcome-file-list>
     <welcome-file>login.xhtml</welcome-file>

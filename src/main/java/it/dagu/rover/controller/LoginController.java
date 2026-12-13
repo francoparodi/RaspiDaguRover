@@ -32,6 +32,8 @@ public class LoginController implements Serializable {
     /**
      * Logs the user in if the credentials are valid and nobody else is driving. The administrator
      * can always enter, and take over the cockpit from the menu.
+     *
+     * @return the cockpit page, or {@code null} to stay on the login view (and show the message)
      */
     public String login() {
         String name = user == null ? "" : user.trim();
@@ -40,12 +42,12 @@ public class LoginController implements Serializable {
         if (!valid) {
             LOG.info(() -> "failed login for '" + name + "'");
             messages.userPasswordNotValid();
-            return LOGIN_PAGE;
+            return null;
         }
         boolean admin = UserLogged.ADMIN.equals(name);
         if (!cockpitLock.acquire(name, false) && !admin) {
             messages.cockpitIsLocked();
-            return LOGIN_PAGE;
+            return null;
         }
         userLogged.signIn(name);
         LOG.info(() -> name + " logged in");

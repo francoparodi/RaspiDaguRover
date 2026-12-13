@@ -1,56 +1,46 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-
+<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
-	xmlns:f="http://xmlns.jcp.org/jsf/core"
-	xmlns:h="http://xmlns.jcp.org/jsf/html"
-	xmlns:p="http://primefaces.org/ui"
-	xmlns:pm="http://primefaces.org/mobile">
-
-<f:view renderKitId="PRIMEFACES_MOBILE" />
+  xmlns:f="http://xmlns.jcp.org/jsf/core"
+  xmlns:h="http://xmlns.jcp.org/jsf/html"
+  xmlns:p="http://primefaces.org/ui">
 
 <h:head>
-	<title>RASPBERRY ON DAGU ROVER</title>
-	<link rel="icon" type="image/png" href="resources/icons/raspi.png" />
-
-<h:outputScript library="js" name="primefacesMobileFix.js" />
-
+  <f:facet name="first">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </f:facet>
+  <title>RASPBERRY ON DAGU ROVER</title>
+  <link rel="icon" type="image/png" href="resources/icons/raspi.png" />
 </h:head>
 
-<!-- <h:body style="background-image:url('#{resource['images:dagu5.jpg']}');" > -->
 <h:body>
 
-	<h:outputStylesheet library="css" name="style.css" />
+  <h:outputStylesheet library="primefaces" name="primeicons/primeicons.css" />
+  <h:outputStylesheet library="css" name="style.css" />
 
-	<h:form id="idForm">
+  <h:form id="idForm" styleClass="page">
 
-		<p:growl id="growl" showDetail="true" sticky="true" autoUpdate="true" />
+    <p:growl id="growl" showDetail="true" sticky="true">
+      <p:autoUpdate />
+    </p:growl>
 
-		<h:panelGrid columns="1" styleClass="top">
-			<h:panelGrid columns="1">
-				<p:graphicImage styleClass="logo" id="logo" library="images"
-					name="raspiLogo.png" />
-			</h:panelGrid>
-		</h:panelGrid>
+    <div class="top">
+      <p:graphicImage styleClass="logo" id="logo" library="images"
+        name="raspiLogo.png" alt="Raspberry Pi" />
+    </div>
 
-		<p:separator />
+    <div class="login">
+      <p:inputText id="user" value="#{loginController.user}"
+        placeholder="user" autocomplete="username" />
 
-		<h:panelGrid columns="1" style="width: 50%; text-align:center;">
-			<p:inputText id="user" value="#{loginController.user}"></p:inputText>
-			<p:watermark for="user" value="user" />
+      <p:password id="password" value="#{loginController.password}"
+        placeholder="password" autocomplete="current-password" />
 
-			<p:password id="password" value="#{loginController.password}"></p:password>
-			<p:watermark for="password" value="password" />
+      <p:commandButton id="idSubmitLogin" icon="pi pi-lock" title="Log in"
+        styleClass="controls" action="#{loginController.login()}" />
+      <p:defaultCommand target="idSubmitLogin" />
+    </div>
 
-			<p:commandButton id="idSubmitLogin" icon="ui-icon-lock"
-				action="#{loginController.login()}" >
-			</p:commandButton>
-			<p:defaultCommand target="idSubmitLogin" />
-		</h:panelGrid>
-
-
-	</h:form>
+  </h:form>
 </h:body>
 
 </html>

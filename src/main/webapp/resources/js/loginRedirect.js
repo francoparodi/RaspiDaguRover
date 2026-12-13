@@ -1,14 +1,18 @@
-window.onload = function() {
-	function countdown() {
-		if (typeof countdown.counter == 'undefined') {
-			countdown.counter = 3;
-		}
-		if (countdown.counter > 0) {
-			document.getElementById('count').innerHTML = countdown.counter--;
-			setTimeout(countdown, 1000);
-		} else {
-			location.href = 'login.jsf?faces-redirect=true';
-		}
-	}
-	countdown();
-};
+// Counts down and sends the user back to the login page when the session is
+// not authorised (the cockpit page then shows only the "Redirecting" form).
+window.addEventListener("load", function () {
+  var count = document.getElementById("count");
+  if (!count) {
+    return;
+  }
+  var seconds = 3;
+  function tick() {
+    if (seconds > 0) {
+      count.textContent = seconds--;
+      setTimeout(tick, 1000);
+    } else {
+      location.href = "login.jsf?faces-redirect=true";
+    }
+  }
+  tick();
+});

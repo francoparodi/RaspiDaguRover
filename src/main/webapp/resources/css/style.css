@@ -1,28 +1,96 @@
-.logo {
-	width: 50px;
-	height: 50px;
-	style="float: left;"
+/* Cockpit layout: a single column sized for a phone held upright. */
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #fafafa;
 }
 
-.gauge {
-	width:100px;
-	height:80px;
-	text-align: center;
+.page {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 8px 12px 16px;
 }
 
 .top {
-	width: 100%;
-	#background-color: #3388cc;
-	#background-color: #5F9EA0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #ddd;
 }
 
-.top td {
-	#text-align: center;
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
-.controls {
-	width: 65px !important ;
-	height: 45px;
-	font-size: small;
-	font-weight: lighter;
+.logo {
+  width: 50px;
+  height: 50px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.row.steering {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+/* "body" raises the specificity above the theme's icon-only button rules. */
+body .ui-button.controls {
+  width: 64px;
+  height: 48px;
+}
+
+body .ui-button.round {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+body .ui-button .ui-icon.pi {
+  font-size: 1.25rem;
+}
+
+.reverse {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+}
+
+.log {
+  box-sizing: border-box;
+  width: 100%;
+  font-family: monospace;
+}
+
+.camera {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 260px;
+}
+
+.login .ui-inputfield,
+.login .ui-password {
+  width: 100%;
+}
+
+.settings td {
+  padding: 2px 8px 2px 0;
 }

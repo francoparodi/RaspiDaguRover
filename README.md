@@ -18,7 +18,7 @@ rover from a phone or a browser, watching its camera.
 
 ## Features
 
-- Mobile-first cockpit (PrimeFaces Mobile): engines on/off, speed up/down,
+- Mobile-first cockpit (PrimeFaces 8): engines on/off, speed up/down,
   steer left/right, straighten, reverse, stop.
 - Live camera stream (served by [Motion](https://motion-project.github.io/))
   and a toggle for the front lamp.

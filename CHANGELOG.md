@@ -4,6 +4,22 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Security
+- PrimeFaces upgraded from 6.2 to 8.0, which fixes a cross-site scripting
+  vulnerability.
+
+### Changed
+- The pages no longer use PrimeFaces Mobile, which PrimeFaces 8 dropped: they
+  are plain PrimeFaces pages with the Nova Light theme, PrimeIcons and a
+  responsive layout for phones. The README screenshots were retaken.
+- A failed login now stays on the login view, so the error message is shown.
+
+### Fixed
+- The login redirect script no longer throws on the cockpit page when the
+  user is signed in.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added
@@ -46,5 +62,6 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 First public version.
 
+[Unreleased]: https://github.com/francoparodi/RaspiDaguRover/compare/v1.0.0...develop
 [1.0.0]: https://github.com/francoparodi/RaspiDaguRover/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/francoparodi/RaspiDaguRover/releases/tag/v0.1.0
